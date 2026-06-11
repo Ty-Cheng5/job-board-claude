@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "internboard",
+      "runtimeExecutable": "wsl.exe",
+      "runtimeArgs": ["-d", "Ubuntu-24.04", "--", "bash", "-c", "exec bash ~/github-spring-26/jobright-clone/scripts/wsl-start.sh"],
+      "port": 4000,
+      "autoPort": false
+    }
+  ]
+}

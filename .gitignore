@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+server/data/
+listings-sample.json
+server.log
+.claude/settings.local.json
+.DS_Store
