@@ -4,7 +4,11 @@
 const fs = require('fs');
 const path = require('path');
 
-const DATA_DIR = path.join(__dirname, 'data');
+// Vercel's filesystem is read-only except /tmp; /tmp survives warm
+// invocations, so it still works as a cold-start cache there.
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'internboard')
+  : path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'jobs.json');
 
 const state = {

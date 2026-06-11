@@ -57,6 +57,20 @@ npm start          # Express serves the API + built UI on :4000
 | `GET /api/meta`     | Last-refresh time, data version, counts per cycle/category, available terms                                     |
 | `POST /api/refresh` | Force an immediate re-fetch from the source                                                                     |
 
+## Deploying to Vercel
+
+Vercel has no long-running processes or writable disk, so it uses a different
+entry point than local mode: [vercel.json](vercel.json) serves the built
+client as static files and routes `/api/*` to a serverless function
+([api/index.js](api/index.js)). Instead of a 15-minute timer, the function
+refreshes **lazily** — the first request after a cold start fetches the
+dataset (a few seconds), then data is cached in memory/`/tmp` and re-fetched
+in the background whenever a request finds it older than 15 minutes. A daily
+Vercel Cron hits `/api/refresh-cron` as a backstop.
+
+Just import the GitHub repo in Vercel — `vercel.json` supplies the install,
+build, and output settings. No environment variables needed.
+
 ## Tuning classification
 
 Keyword rules live in [server/refresh.js](server/refresh.js) (`EMBEDDED_RE`,
